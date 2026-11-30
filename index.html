@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thevenin's & Norton's Theorems</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--cyan:#0ea5a4;--ink:#263247;--muted:#64748b;--paper:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(125deg,#14213d,#2456a6);color:white;padding:54px 20px;text-align:center}
+header h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 10px}header p{margin:0 auto;max-width:700px;color:#e3edff}
+nav{position:sticky;top:0;background:white;box-shadow:0 2px 12px #14213d18;display:flex;justify-content:center;gap:10px;padding:12px;z-index:5}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold;padding:8px 14px;border-radius:20px}nav a:hover{background:#eaf1ff}
+main{max-width:1000px;margin:30px auto;padding:0 18px}.intro,.theorem,.comparison{background:white;border-radius:18px;padding:26px;margin:20px 0;box-shadow:0 5px 22px #14213d0c}
+h2{color:var(--navy);margin-top:0}.tag{display:inline-block;background:#e8f0ff;color:#1d4ed8;padding:4px 11px;border-radius:20px;font-size:.85rem;font-weight:bold}
+.formula{background:#eef6ff;border-left:4px solid var(--blue);padding:16px;border-radius:8px;font-size:1.2rem;font-weight:bold;margin:16px 0;color:#173b76}
+.formula.green{background:#eafaf7;border-color:var(--cyan);color:#075e56}
+.steps{padding-left:22px}.steps li{margin:9px 0}
+.diagram{background:#fbfdff;border:1px solid #dce5f2;border-radius:12px;padding:16px;margin:16px 0;text-align:center;overflow-x:auto}
+svg{max-width:100%;height:auto}.caption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.mini{background:#f8faff;padding:16px;border-radius:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:12px;text-align:left;border-bottom:1px solid #e5eaf2}th{background:#f0f5ff;color:var(--navy)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:.9rem}
+@media(max-width:560px){header{padding:40px 16px}nav{gap:2px}nav a{padding:8px;font-size:.9rem}.intro,.theorem,.comparison{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thevenin's &amp; Norton's Theorems</h1>
+  <p>A simple guide to two important network theorems in electrical circuit analysis.</p>
+</header>
+<nav>
+  <a href="#thevenin">Thevenin's theorem</a>
+  <a href="#norton">Norton's theorem</a>
+  <a href="#compare">Comparison</a>
+</nav>
+<main>
+<section class="intro">
+  <span class="tag">Circuit analysis</span>
+  <h2>What are these theorems?</h2>
+  <p>Both theorems simplify a linear two-terminal electrical network into an equivalent circuit. This makes it easier to calculate the voltage or current supplied to a load.</p>
+  <div class="grid">
+    <div class="mini"><strong>Thevenin equivalent</strong><p>One ideal voltage source in series with one resistance.</p></div>
+    <div class="mini"><strong>Norton equivalent</strong><p>One ideal current source in parallel with one resistance.</p></div>
+  </div>
+</section>
+
+<section class="theorem" id="thevenin">
+  <span class="tag">01 · Voltage-source model</span>
+  <h2>Thevenin's Theorem</h2>
+  <p><strong>Statement:</strong> Any linear, bilateral two-terminal network containing sources and resistances can be replaced, as seen from its output terminals, by an equivalent voltage source <em>V<sub>th</sub></em> in series with an equivalent resistance <em>R<sub>th</sub></em>.</p>
+  <div class="formula">V<sub>th</sub> = Open-circuit voltage across the terminals</div>
+  <div class="formula">R<sub>th</sub> = Resistance seen from the terminals with independent sources deactivated</div>
+  <div class="diagram">
+    <svg viewBox="0 0 600 175" role="img" aria-label="Thevenin equivalent circuit: voltage source in series with resistance and load">
+      <g fill="none" stroke="#263247" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M55 48 H150 M205 48 H475 V128 H55 V48"/>
+        <circle cx="177" cy="48" r="27" fill="#fff"/>
+        <path d="M177 33 V63 M162 48 H192"/>
+        <path d="M235 48 l9 -12 18 24 18 -24 18 24 18 -24 9 12"/>
+        <path d="M475 48 V73 M475 103 V128"/>
+        <rect x="460" y="73" width="30" height="30" rx="3" fill="#eafaf7"/>
+      </g>
+      <g font-family="Arial" font-size="16" fill="#14213d"><text x="177" y="18" text-anchor="middle">Vth</text><text x="276" y="20" text-anchor="middle">Rth</text><text x="510" y="92">RL</text><text x="55" y="155">−</text><text x="55" y="35">+</text></g>
+    </svg>
+    <div class="caption">Simplified Thevenin equivalent connected to a load R<sub>L</sub>.</div>
+  </div>
+  <h3>Steps to find the Thevenin equivalent</h3>
+  <ol class="steps">
+    <li>Remove the load resistor from the two output terminals.</li>
+    <li>Find the open-circuit voltage across those terminals. This is <strong>V<sub>th</sub></strong>.</li>
+    <li>Deactivate independent sources: replace ideal voltage sources with short circuits and ideal current sources with open circuits.</li>
+    <li>Find the resistance looking into the open terminals. This is <strong>R<sub>th</sub></strong>.</li>
+    <li>Draw the equivalent circuit: V<sub>th</sub> in series with R<sub>th</sub>, then reconnect the load.</li>
+  </ol>
+  <p><strong>Load current:</strong> I<sub>L</sub> = V<sub>th</sub> / (R<sub>th</sub> + R<sub>L</sub>)</p>
+</section>
+
+<section class="theorem" id="norton">
+  <span class="tag">02 · Current-source model</span>
+  <h2>Norton's Theorem</h2>
+  <p><strong>Statement:</strong> Any linear, bilateral two-terminal network can be replaced, as seen from its output terminals, by an equivalent current source <em>I<sub>N</sub></em> in parallel with an equivalent resistance <em>R<sub>N</sub></em>.</p>
+  <div class="formula green">I<sub>N</sub> = Short-circuit current between the output terminals</div>
+  <div class="formula green">R<sub>N</sub> = Resistance seen from the terminals with independent sources deactivated</div>
+  <div class="diagram">
+    <svg viewBox="0 0 600 175" role="img" aria-label="Norton equivalent circuit: current source in parallel with resistance and load">
+      <g fill="none" stroke="#263247" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M80 42 H500 V132 H80 Z"/>
+        <path d="M190 42 V132 M390 42 V132"/>
+        <circle cx="190" cy="87" r="27" fill="#fff"/>
+        <path d="M190 103 V70 M181 80 L190 70 L199 80"/>
+        <path d="M390 42 l-10 10 20 15 -20 15 20 15 -10 15"/>
+        <path d="M500 42 V62 M500 112 V132"/>
+        <rect x="485" y="62" width="30" height="50" rx="3" fill="#eafaf7"/>
+      </g>
+      <g font-family="Arial" font-size="16" fill="#14213d"><text x="190" y="20" text-anchor="middle">IN</text><text x="390" y="20" text-anchor="middle">RN</text><text x="535" y="91">RL</text></g>
+    </svg>
+    <div class="caption">Simplified Norton equivalent: current source, Norton resistance and load are in parallel.</div>
+  </div>
+  <h3>Steps to find the Norton equivalent</h3>
+  <ol class="steps">
+    <li>Remove the load resistor from the output terminals.</li>
+    <li>Short the output terminals and calculate the current through the short. This is <strong>I<sub>N</sub></strong>.</li>
+    <li>Deactivate independent sources and find the resistance looking into the terminals. This is <strong>R<sub>N</sub></strong>.</li>
+    <li>Draw the equivalent circuit: I<sub>N</sub> in parallel with R<sub>N</sub>, then reconnect the load.</li>
+  </ol>
+  <p><strong>Load current (current-divider form):</strong> I<sub>L</sub> = I<sub>N</sub> × R<sub>N</sub> / (R<sub>N</sub> + R<sub>L</sub>)</p>
+</section>
+
+<section class="comparison" id="compare">
+  <span class="tag">Quick revision</span>
+  <h2>Thevenin vs Norton</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Thevenin</th><th>Norton</th></tr></thead>
+    <tbody>
+      <tr><td>Equivalent source</td><td>Voltage source</td><td>Current source</td></tr>
+      <tr><td>Resistance connection</td><td>Series</td><td>Parallel</td></tr>
+      <tr><td>Source value</td><td>Open-circuit voltage (V<sub>th</sub>)</td><td>Short-circuit current (I<sub>N</sub>)</td></tr>
+      <tr><td>Equivalent resistance</td><td>R<sub>th</sub></td><td>R<sub>N</sub></td></tr>
+    </tbody>
+  </table>
+  <div class="formula">R<sub>th</sub> = R<sub>N</sub> &nbsp; and &nbsp; V<sub>th</sub> = I<sub>N</sub> × R<sub>N</sub></div>
+  <p><strong>Remember:</strong> Thevenin and Norton equivalents describe the same linear two-terminal network. You can convert one into the other using the relationships above.</p>
+</section>
+</main>
+<footer>Study notes · Electrical and Electronics Engineering</footer>
+</body>
+</html>
